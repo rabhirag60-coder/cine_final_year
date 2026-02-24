@@ -1,0 +1,98 @@
+.movie-card {
+  background: #fff;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+  border: 1px solid #eee;
+}
+
+.movie-card-poster {
+  aspect-ratio: 2/3;
+  background: #eee;
+  overflow: hidden;
+}
+
+.movie-card-poster img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.movie-card-placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #999;
+  font-size: 0.85rem;
+}
+
+.movie-card-body {
+  padding: 0.75rem;
+}
+
+.movie-card-title {
+  font-size: 1rem;
+  margin: 0 0 0.25rem 0;
+  color: #1a1a2e;
+  line-height: 1.3;
+}
+
+.movie-card-year {
+  font-size: 0.85rem;
+  color: #888;
+}
+
+.movie-card-desc {
+  font-size: 0.8rem;
+  color: #666;
+  margin: 0.5rem 0 0 0;
+  line-height: 1.4;
+}
+
+.movie-card-rating {
+  margin-top: 0.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.2rem;
+}
+
+.movie-card-rating .star {
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  font-size: 1.1rem;
+  color: #ddd;
+}
+
+.movie-card-rating .star.filled {
+  color: #f0b400;
+}
+
+.movie-card-rating .star:hover:not(:disabled) {
+  color: #f0b400;
+}
+
+.movie-card-watchlist {
+  margin-top: 0.5rem;
+  padding: 0.35rem 0.6rem;
+  font-size: 0.8rem;
+  background: #1a1a2e;
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.movie-card-watchlist:hover:not(:disabled) {
+  background: #2a2a4e;
+}
+
+.movie-card-added {
+  font-size: 0.8rem;
+  color: #0a0;
+  margin-top: 0.5rem;
+  display: inline-block;
+}

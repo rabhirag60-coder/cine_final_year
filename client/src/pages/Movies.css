@@ -1,0 +1,24 @@
+.movies-page {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.movies-page.loading {
+  color: #666;
+}
+
+.movies-page h1 {
+  font-size: 1.75rem;
+  color: #1a1a2e;
+  margin-bottom: 1rem;
+}
+
+.movies-empty {
+  color: #666;
+}
+
+.movies-page .movie-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 1.25rem;
+}

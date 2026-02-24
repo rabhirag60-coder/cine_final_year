@@ -1,0 +1,65 @@
+.layout {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.layout-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 1.5rem;
+  background: #1a1a2e;
+  color: #eee;
+}
+
+.layout-logo {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #e94560;
+  text-decoration: none;
+}
+
+.layout-logo:hover {
+  color: #ff6b6b;
+}
+
+.layout-nav {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.layout-nav a {
+  color: #aaa;
+  text-decoration: none;
+}
+
+.layout-nav a:hover {
+  color: #fff;
+}
+
+.layout-user {
+  color: #ccc;
+  font-size: 0.95rem;
+}
+
+.layout-logout {
+  padding: 0.4rem 0.8rem;
+  background: transparent;
+  border: 1px solid #e94560;
+  color: #e94560;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+
+.layout-logout:hover {
+  background: #e94560;
+  color: #fff;
+}
+
+.layout-main {
+  flex: 1;
+  padding: 1.5rem;
+}

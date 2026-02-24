@@ -1,0 +1,97 @@
+const express = require('express');
+const { protect, role } = require('../middleware/auth');
+const User = require('../models/User');
+const Movie = require('../models/Movie');
+const Recommendation = require('../models/Recommendation');
+
+const router = express.Router();
+router.use(protect);
+router.use(role('admin'));
+
+// GET /api/admin/analytics
+router.get('/analytics', async (req, res) => {
+  try {
+    const [userCount, movieCount, recommendationCount] = await Promise.all([
+      User.countDocuments(),
+      Movie.countDocuments(),
+      Recommendation.countDocuments(),
+    ]);
+    res.json({ userCount, movieCount, recommendationCount });
+  } catch (err) {
+    res.status(500).json({ message: err.message });
+  }
+});
+
+// GET /api/admin/users
+router.get('/users', async (req, res) => {
+  try {
+    const users = await User.find().select('-password').sort({ createdAt: -1 }).lean();
+    res.json(users);
+  } catch (err) {
+    res.status(500).json({ message: err.message });
+  }
+});
+
+// PUT /api/admin/users/:id
+router.put('/users/:id', async (req, res) => {
+  try {
+    const { role: newRole } = req.body;
+    const allowed = ['user', 'admin', 'moderator'];
+    if (!newRole || !allowed.includes(newRole)) {
+      return res.status(400).json({ message: 'Provide role: user, admin, or moderator' });
+    }
+    const user = await User.findByIdAndUpdate(
+      req.params.id,
+      { role: newRole },
+      { new: true }
+    ).select('-password').lean();
+    if (!user) return res.status(404).json({ message: 'User not found' });
+    res.json(user);
+  } catch (err) {
+    res.status(500).json({ message: err.message });
+  }
+});
+
+// GET /api/admin/movies
+router.get('/movies', async (req, res) => {
+  try {
+    const movies = await Movie.find().sort({ popularityScore: -1 }).lean();
+    res.json(movies);
+  } catch (err) {
+    res.status(500).json({ message: err.message });
+  }
+});
+
+// POST /api/admin/movies
+router.post('/movies', async (req, res) => {
+  try {
+    const { title, genre, language, releaseYear, posterURL, description, popularityScore, tmdbId } = req.body;
+    if (!title) return res.status(400).json({ message: 'Title is required' });
+    const movie = await Movie.create({
+      title,
+      genre: Array.isArray(genre) ? genre : [],
+      language: language || '',
+      releaseYear: releaseYear || null,
+      posterURL: posterURL || '',
+      description: description || '',
+      popularityScore: Number(popularityScore) || 0,
+      tmdbId: tmdbId || null,
+    });
+    res.status(201).json(movie);
+  } catch (err) {
+    res.status(500).json({ message: err.message });
+  }
+});
+
+// DELETE /api/admin/movies/:id
+router.delete('/movies/:id', async (req, res) => {
+  try {
+    const movie = await Movie.findByIdAndDelete(req.params.id);
+    if (!movie) return res.status(404).json({ message: 'Movie not found' });
+    res.json({ message: 'Movie deleted' });
+  } catch (err) {
+    res.status(500).json({ message: err.message });
+  }
+});
+
+module.exports = router;

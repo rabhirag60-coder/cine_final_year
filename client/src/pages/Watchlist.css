@@ -1,0 +1,44 @@
+.watchlist-page {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.watchlist-page.loading {
+  color: #666;
+}
+
+.watchlist-page h1 {
+  font-size: 1.75rem;
+  color: #1a1a2e;
+  margin-bottom: 1rem;
+}
+
+.watchlist-empty {
+  color: #666;
+}
+
+.watchlist-page .movie-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 1.25rem;
+}
+
+.watchlist-card-wrap {
+  position: relative;
+}
+
+.watchlist-remove {
+  margin-top: 0.5rem;
+  width: 100%;
+  padding: 0.4rem;
+  font-size: 0.85rem;
+  background: #fff;
+  border: 1px solid #e94560;
+  color: #e94560;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.watchlist-remove:hover {
+  background: #ffe8ec;
+}

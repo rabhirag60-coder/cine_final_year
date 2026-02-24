@@ -1,0 +1,14 @@
+.placeholder {
+  text-align: center;
+  padding: 3rem 2rem;
+}
+
+.placeholder h1 {
+  font-size: 1.75rem;
+  color: #1a1a2e;
+  margin-bottom: 0.5rem;
+}
+
+.placeholder p {
+  color: #666;
+}

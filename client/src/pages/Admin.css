@@ -1,0 +1,196 @@
+.admin-page {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.admin-page h1 {
+  font-size: 1.75rem;
+  color: #1a1a2e;
+  margin-bottom: 1rem;
+}
+
+.admin-tabs {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.admin-tabs button {
+  padding: 0.5rem 1rem;
+  border: 1px solid #ddd;
+  background: #fff;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.95rem;
+}
+
+.admin-tabs button:hover {
+  border-color: #e94560;
+  color: #e94560;
+}
+
+.admin-tabs button.active {
+  background: #e94560;
+  border-color: #e94560;
+  color: #fff;
+}
+
+.admin-message {
+  color: #0a0;
+  margin-bottom: 0.5rem;
+}
+
+.admin-error {
+  color: #c00;
+  margin-bottom: 0.5rem;
+}
+
+/* Dashboard */
+.admin-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 1rem;
+}
+
+.admin-stat {
+  padding: 1.25rem;
+  background: #fff;
+  border: 1px solid #eee;
+  border-radius: 8px;
+  text-align: center;
+}
+
+.admin-stat-value {
+  display: block;
+  font-size: 2rem;
+  font-weight: 700;
+  color: #1a1a2e;
+}
+
+.admin-stat-label {
+  font-size: 0.9rem;
+  color: #666;
+}
+
+/* Tables */
+.admin-table-wrap {
+  overflow-x: auto;
+  background: #fff;
+  border: 1px solid #eee;
+  border-radius: 8px;
+}
+
+.admin-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.admin-table th,
+.admin-table td {
+  padding: 0.75rem 1rem;
+  text-align: left;
+  border-bottom: 1px solid #eee;
+}
+
+.admin-table th {
+  background: #fafafa;
+  font-weight: 600;
+  color: #333;
+}
+
+.admin-table select {
+  padding: 0.35rem 0.5rem;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font-size: 0.9rem;
+}
+
+.admin-empty {
+  padding: 1rem;
+  color: #666;
+  margin: 0;
+}
+
+/* Movies */
+.admin-movie-form {
+  max-width: 400px;
+  margin-bottom: 2rem;
+  padding: 1rem;
+  background: #fafafa;
+  border-radius: 8px;
+  border: 1px solid #eee;
+}
+
+.admin-movie-form h2 {
+  font-size: 1.1rem;
+  margin: 0 0 1rem 0;
+  color: #333;
+}
+
+.admin-movie-form label {
+  display: block;
+  margin-bottom: 0.75rem;
+  font-size: 0.9rem;
+  color: #555;
+}
+
+.admin-movie-form input,
+.admin-movie-form textarea {
+  width: 100%;
+  padding: 0.5rem;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  margin-top: 0.25rem;
+  font-size: 0.95rem;
+}
+
+.admin-movie-form button {
+  margin-top: 0.5rem;
+  padding: 0.5rem 1rem;
+  background: #e94560;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.95rem;
+}
+
+.admin-movie-form button:hover:not(:disabled) {
+  background: #d63850;
+}
+
+.admin-movie-form button:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+.admin-movies h2 {
+  font-size: 1.1rem;
+  margin-bottom: 0.75rem;
+  color: #333;
+}
+
+.admin-movie-poster {
+  width: 40px;
+  height: 60px;
+  object-fit: cover;
+  border-radius: 4px;
+}
+
+.admin-no-poster {
+  color: #999;
+}
+
+.admin-delete-btn {
+  padding: 0.35rem 0.6rem;
+  font-size: 0.85rem;
+  background: #fff;
+  border: 1px solid #e94560;
+  color: #e94560;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.admin-delete-btn:hover {
+  background: #ffe8ec;
+}

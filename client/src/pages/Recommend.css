@@ -1,0 +1,84 @@
+.recommend {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.recommend h1 {
+  font-size: 1.75rem;
+  color: #1a1a2e;
+  margin-bottom: 0.25rem;
+}
+
+.recommend-intro {
+  color: #555;
+  margin-bottom: 1.5rem;
+}
+
+.mood-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+}
+
+.mood-btn {
+  padding: 0.75rem 1rem;
+  border: 2px solid #ddd;
+  background: #fff;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 0.95rem;
+  transition: border-color 0.2s, background 0.2s;
+}
+
+.mood-btn:hover {
+  border-color: #e94560;
+}
+
+.mood-btn.active {
+  border-color: #e94560;
+  background: #ffe8ec;
+  color: #c73e54;
+}
+
+.recommend-submit {
+  padding: 0.6rem 1.25rem;
+  background: #e94560;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.recommend-submit:hover:not(:disabled) {
+  background: #d63850;
+}
+
+.recommend-submit:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.recommend-error {
+  margin-top: 1rem;
+  color: #c00;
+}
+
+.recommend-results {
+  margin-top: 2rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid #eee;
+}
+
+.recommend-results h2 {
+  font-size: 1.25rem;
+  color: #333;
+  margin-bottom: 1rem;
+}
+
+.movie-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 1.25rem;
+}
