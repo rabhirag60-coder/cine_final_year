@@ -8,6 +8,7 @@ const movieRoutes = require('./routes/movies');
 const recommendationRoutes = require('./routes/recommendations');
 const adminRoutes = require('./routes/admin');
 const moderatorRoutes = require('./routes/moderator');
+const tmdbRoutes = require('./routes/tmdb');
 
 connectDB();
 
@@ -26,6 +27,7 @@ app.use('/api/movies', movieRoutes);
 app.use('/api/recommendations', recommendationRoutes);
 app.use('/api/admin', adminRoutes);
 app.use('/api/moderator', moderatorRoutes);
+app.use('/api/tmdb', tmdbRoutes);
 
 const PORT = process.env.PORT || 5000;
 app.listen(PORT, () => {

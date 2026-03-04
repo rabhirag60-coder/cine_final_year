@@ -8,6 +8,7 @@ import Recommend from './pages/Recommend';
 import Watchlist from './pages/Watchlist';
 import RecommendationsHistory from './pages/RecommendationsHistory';
 import Movies from './pages/Movies';
+import Discover from './pages/Discover';
 import Admin from './pages/Admin';
 import Moderator from './pages/Moderator';
 import './App.css';
@@ -23,6 +24,7 @@ export default function App() {
         <Route path="/watchlist" element={<Watchlist />} />
         <Route path="/history" element={<RecommendationsHistory />} />
         <Route path="/movies" element={<Movies />} />
+        <Route path="/discover" element={<Discover />} />
         <Route
           path="/admin"
           element={

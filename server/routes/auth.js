@@ -12,19 +12,22 @@ const generateToken = (id) => {
 // POST /api/auth/register
 router.post('/register', async (req, res) => {
   try {
-    const { name, email, password, preferredGenres } = req.body;
+    const { name, email, password, preferredGenres, role: bodyRole } = req.body;
     if (!name || !email || !password) {
       return res.status(400).json({ message: 'Please provide name, email and password' });
     }
+    const allowedRoles = ['user', 'admin', 'moderator'];
+    const role = typeof bodyRole === 'string' && allowedRoles.includes(bodyRole) ? bodyRole : 'user';
     const exists = await User.findOne({ email });
     if (exists) {
       return res.status(400).json({ message: 'User already exists with this email' });
     }
     const user = await User.create({
-      name,
-      email,
-      password,
-      preferredGenres: preferredGenres || [],
+      name: String(name).trim(),
+      email: String(email).trim().toLowerCase(),
+      password: String(password),
+      preferredGenres: Array.isArray(preferredGenres) ? preferredGenres : [],
+      role,
     });
     const token = generateToken(user._id);
     res.status(201).json({
@@ -36,6 +39,10 @@ router.post('/register', async (req, res) => {
       token,
     });
   } catch (err) {
+    console.error('Register error:', err);
+    if (err.code === 11000) {
+      return res.status(400).json({ message: 'User already exists with this email' });
+    }
     res.status(500).json({ message: err.message || 'Server error' });
   }
 });

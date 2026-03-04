@@ -72,6 +72,121 @@
   color: #666;
 }
 
+/* Add from TMDB */
+.admin-tmdb-section {
+  margin-bottom: 2rem;
+  padding: 1rem;
+  background: #f5f5f5;
+  border-radius: 8px;
+  border: 1px solid #eee;
+}
+
+.admin-tmdb-section h2 {
+  font-size: 1.1rem;
+  margin: 0 0 0.75rem 0;
+  color: #333;
+}
+
+.admin-tmdb-search {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.admin-tmdb-search input {
+  flex: 1;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 1rem;
+}
+
+.admin-tmdb-search button {
+  padding: 0.5rem 1rem;
+  background: #2a2a4e;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.95rem;
+}
+
+.admin-tmdb-search button:hover:not(:disabled) {
+  background: #3a3a5e;
+}
+
+.admin-tmdb-search button:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+.admin-tmdb-results {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 1rem;
+}
+
+.admin-tmdb-card {
+  background: #fff;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid #eee;
+}
+
+.admin-tmdb-card img {
+  width: 100%;
+  aspect-ratio: 2/3;
+  object-fit: cover;
+}
+
+.admin-tmdb-no-poster {
+  width: 100%;
+  aspect-ratio: 2/3;
+  background: #ddd;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.8rem;
+  color: #666;
+}
+
+.admin-tmdb-card-body {
+  padding: 0.5rem;
+}
+
+.admin-tmdb-card-body strong {
+  display: block;
+  font-size: 0.9rem;
+  margin-bottom: 0.25rem;
+}
+
+.admin-tmdb-card-body span {
+  font-size: 0.85rem;
+  color: #666;
+  display: block;
+  margin-bottom: 0.5rem;
+}
+
+.admin-add-tmdb-btn {
+  width: 100%;
+  padding: 0.35rem 0.5rem;
+  font-size: 0.8rem;
+  background: #e94560;
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.admin-add-tmdb-btn:hover:not(:disabled) {
+  background: #d63850;
+}
+
+.admin-add-tmdb-btn:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
 /* Tables */
 .admin-table-wrap {
   overflow-x: auto;

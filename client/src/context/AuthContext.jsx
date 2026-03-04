@@ -37,10 +37,10 @@ export function AuthProvider({ children }) {
     return data;
   };
 
-  const register = async (name, email, password, preferredGenres = []) => {
+  const register = async (name, email, password, preferredGenres = [], role = 'user') => {
     const data = await request('/api/auth/register', {
       method: 'POST',
-      body: JSON.stringify({ name, email, password, preferredGenres }),
+      body: JSON.stringify({ name, email, password, preferredGenres, role }),
     });
     localStorage.setItem('token', data.token);
     setUser({

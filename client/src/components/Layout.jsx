@@ -17,6 +17,7 @@ export default function Layout({ children }) {
         <Link to="/" className="layout-logo">CineSense</Link>
         <nav className="layout-nav">
           <Link to="/">Home</Link>
+          <Link to="/discover">Discover</Link>
           {!user ? (
             <>
               <Link to="/login">Login</Link>

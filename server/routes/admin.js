@@ -3,6 +3,7 @@ const { protect, role } = require('../middleware/auth');
 const User = require('../models/User');
 const Movie = require('../models/Movie');
 const Recommendation = require('../models/Recommendation');
+const { fetchMovieById } = require('../services/tmdbService');
 
 const router = express.Router();
 router.use(protect);
@@ -77,6 +78,21 @@ router.post('/movies', async (req, res) => {
       popularityScore: Number(popularityScore) || 0,
       tmdbId: tmdbId || null,
     });
+    res.status(201).json(movie);
+  } catch (err) {
+    res.status(500).json({ message: err.message });
+  }
+});
+
+// POST /api/admin/movies/from-tmdb – add movie from TMDB by id
+router.post('/movies/from-tmdb', async (req, res) => {
+  try {
+    const { tmdbId } = req.body;
+    if (!tmdbId) return res.status(400).json({ message: 'Provide tmdbId' });
+    const existing = await Movie.findOne({ tmdbId: Number(tmdbId) });
+    if (existing) return res.status(400).json({ message: 'Movie already in database' });
+    const mapped = await fetchMovieById(Number(tmdbId));
+    const movie = await Movie.create(mapped);
     res.status(201).json(movie);
   } catch (err) {
     res.status(500).json({ message: err.message });

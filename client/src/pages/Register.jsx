@@ -3,10 +3,17 @@ import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import './Auth.css';
 
+const ROLES = [
+  { value: 'user', label: 'User' },
+  { value: 'admin', label: 'Admin' },
+  { value: 'moderator', label: 'Moderator' },
+];
+
 export default function Register() {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [role, setRole] = useState('user');
   const [error, setError] = useState('');
   const [submitting, setSubmitting] = useState(false);
   const { user, register } = useAuth();
@@ -21,7 +28,7 @@ export default function Register() {
     setError('');
     setSubmitting(true);
     try {
-      await register(name, email, password);
+      await register(name, email, password, [], role);
       navigate('/', { replace: true });
     } catch (err) {
       setError(err.message || 'Registration failed');
@@ -65,6 +72,14 @@ export default function Register() {
             minLength={6}
             autoComplete="new-password"
           />
+        </label>
+        <label>
+          Register as
+          <select value={role} onChange={(e) => setRole(e.target.value)}>
+            {ROLES.map((r) => (
+              <option key={r.value} value={r.value}>{r.label}</option>
+            ))}
+          </select>
         </label>
         <button type="submit" disabled={submitting}>
           {submitting ? 'Creating account...' : 'Register'}

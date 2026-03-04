@@ -16,6 +16,10 @@ export default function Admin() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
   const [message, setMessage] = useState('');
+  const [tmdbQuery, setTmdbQuery] = useState('');
+  const [tmdbResults, setTmdbResults] = useState([]);
+  const [tmdbSearching, setTmdbSearching] = useState(false);
+  const [addingTmdbId, setAddingTmdbId] = useState(null);
 
   const fetchAnalytics = () => request('/api/admin/analytics').then(setAnalytics).catch(() => setAnalytics(null));
   const fetchUsers = () => request('/api/admin/users').then(setUsers).catch(() => setUsers([]));
@@ -72,6 +76,42 @@ export default function Admin() {
       setError(err.message || 'Add failed');
     } finally {
       setLoading(false);
+    }
+  };
+
+  const handleTmdbSearch = async (e) => {
+    e?.preventDefault();
+    const q = tmdbQuery.trim();
+    if (!q) return;
+    setTmdbSearching(true);
+    setError('');
+    setTmdbResults([]);
+    try {
+      const data = await request(`/api/tmdb/search?query=${encodeURIComponent(q)}`);
+      setTmdbResults(data.results || []);
+    } catch (err) {
+      setError(err.message || 'TMDB search failed');
+    } finally {
+      setTmdbSearching(false);
+    }
+  };
+
+  const handleAddFromTmdb = async (tmdbId) => {
+    setError('');
+    setAddingTmdbId(tmdbId);
+    try {
+      await request('/api/admin/movies/from-tmdb', {
+        method: 'POST',
+        body: JSON.stringify({ tmdbId }),
+      });
+      setTmdbResults((prev) => prev.filter((m) => m.id !== tmdbId));
+      fetchMovies();
+      setMessage('Movie added from TMDB');
+      setTimeout(() => setMessage(''), 2000);
+    } catch (err) {
+      setError(err.message || 'Add failed');
+    } finally {
+      setAddingTmdbId(null);
     }
   };
 
@@ -175,6 +215,46 @@ export default function Admin() {
 
       {tab === 'movies' && (
         <section className="admin-movies">
+          <div className="admin-tmdb-section">
+            <h2>Add from TMDB</h2>
+            <form onSubmit={handleTmdbSearch} className="admin-tmdb-search">
+              <input
+                type="text"
+                placeholder="Search movie by title..."
+                value={tmdbQuery}
+                onChange={(e) => setTmdbQuery(e.target.value)}
+              />
+              <button type="submit" disabled={tmdbSearching}>
+                {tmdbSearching ? 'Searching...' : 'Search'}
+              </button>
+            </form>
+            {tmdbResults.length > 0 && (
+              <div className="admin-tmdb-results">
+                {tmdbResults.map((m) => (
+                  <div key={m.id} className="admin-tmdb-card">
+                    {m.posterURL ? (
+                      <img src={m.posterURL} alt="" />
+                    ) : (
+                      <div className="admin-tmdb-no-poster">No poster</div>
+                    )}
+                    <div className="admin-tmdb-card-body">
+                      <strong>{m.title}</strong>
+                      {m.releaseYear && <span>{m.releaseYear}</span>}
+                      <button
+                        type="button"
+                        className="admin-add-tmdb-btn"
+                        onClick={() => handleAddFromTmdb(m.id)}
+                        disabled={addingTmdbId !== null}
+                      >
+                        {addingTmdbId === m.id ? 'Adding...' : 'Add to DB'}
+                      </button>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
+
           <form className="admin-movie-form" onSubmit={handleAddMovie}>
             <h2>Add movie</h2>
             <label>Title * <input name="title" required /></label>
