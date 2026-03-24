@@ -33,21 +33,46 @@ router.get('/users', async (req, res) => {
   }
 });
 
-// PUT /api/admin/users/:id
+// PUT /api/admin/users/:id – update role and/or active status
 router.put('/users/:id', async (req, res) => {
   try {
-    const { role: newRole } = req.body;
-    const allowed = ['user', 'admin', 'moderator'];
-    if (!newRole || !allowed.includes(newRole)) {
-      return res.status(400).json({ message: 'Provide role: user, admin, or moderator' });
+    const { role: newRole, isActive } = req.body;
+    const update = {};
+    if (newRole !== undefined) {
+      const allowed = ['user', 'admin', 'moderator'];
+      if (!allowed.includes(newRole)) {
+        return res.status(400).json({ message: 'Provide role: user, admin, or moderator' });
+      }
+      update.role = newRole;
+    }
+    if (isActive !== undefined) {
+      update.isActive = Boolean(isActive);
+    }
+    if (Object.keys(update).length === 0) {
+      return res.status(400).json({ message: 'Nothing to update' });
     }
     const user = await User.findByIdAndUpdate(
       req.params.id,
-      { role: newRole },
+      update,
       { new: true }
     ).select('-password').lean();
     if (!user) return res.status(404).json({ message: 'User not found' });
     res.json(user);
+  } catch (err) {
+    res.status(500).json({ message: err.message });
+  }
+});
+
+// DELETE /api/admin/users/:id – permanently delete a user
+router.delete('/users/:id', async (req, res) => {
+  try {
+    const targetId = req.params.id;
+    if (req.user._id.toString() === targetId) {
+      return res.status(400).json({ message: 'You cannot delete your own account' });
+    }
+    const user = await User.findByIdAndDelete(targetId);
+    if (!user) return res.status(404).json({ message: 'User not found' });
+    res.json({ message: 'User deleted' });
   } catch (err) {
     res.status(500).json({ message: err.message });
   }

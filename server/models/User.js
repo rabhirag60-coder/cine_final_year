@@ -37,6 +37,10 @@ const userSchema = new mongoose.Schema({
     of: Number,
     default: {},
   },
+  isActive: {
+    type: Boolean,
+    default: true,
+  },
 }, { timestamps: true });
 
 // Hash password before saving

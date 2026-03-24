@@ -17,6 +17,19 @@ router.get('/', async (req, res) => {
   }
 });
 
+// GET /api/movies/by-tmdb/:tmdbId – find our movie by TMDB id (for linking from trending/discover)
+router.get('/by-tmdb/:tmdbId', async (req, res) => {
+  try {
+    const tmdbId = Number(req.params.tmdbId);
+    if (!tmdbId) return res.status(400).json({ message: 'Invalid TMDB id' });
+    const movie = await Movie.findOne({ tmdbId }).lean();
+    if (!movie) return res.status(404).json({ message: 'Movie not in catalog' });
+    res.json(movie);
+  } catch (err) {
+    res.status(500).json({ message: err.message });
+  }
+});
+
 // GET /api/movies/:id – single movie
 router.get('/:id', async (req, res) => {
   try {
