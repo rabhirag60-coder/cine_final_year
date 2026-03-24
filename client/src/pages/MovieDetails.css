@@ -1,0 +1,145 @@
+/* Movie details page */
+.movie-details-page {
+  max-width: 720px;
+}
+
+.movie-details-meta {
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+  margin-bottom: 1.5rem;
+}
+
+.movie-details-meta p {
+  margin: 0.25rem 0;
+}
+
+.movie-details-divider {
+  border: none;
+  border-top: 1px solid var(--border);
+  margin: 1.5rem 0;
+}
+
+/* Review section */
+.movie-details-reviews-heading {
+  font-size: 1.25rem;
+  color: var(--text-primary);
+  margin: 0 0 1rem 0;
+}
+
+.movie-details-review-form {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.25rem;
+  margin-bottom: 1.5rem;
+}
+
+.movie-details-review-form label {
+  display: block;
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  margin-bottom: 0.35rem;
+}
+
+.movie-details-review-form .form-row {
+  margin-bottom: 1rem;
+}
+
+.movie-details-review-form .form-row:last-of-type {
+  margin-bottom: 1.25rem;
+}
+
+.movie-details-review-form input[type="number"] {
+  width: 4rem;
+  padding: 0.4rem 0.5rem;
+  font-size: 0.95rem;
+}
+
+.movie-details-review-form textarea {
+  width: 100%;
+  min-height: 80px;
+  padding: 0.6rem 0.75rem;
+  font-size: 0.95rem;
+  resize: vertical;
+}
+
+.movie-details-review-form button[type="submit"] {
+  padding: 0.5rem 1.25rem;
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  border-radius: var(--radius-sm);
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.movie-details-review-form button[type="submit"]:hover:not(:disabled) {
+  background: var(--accent-hover);
+}
+
+.movie-details-review-form button[type="submit"]:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+.movie-details-login-prompt {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  margin: 0.5rem 0;
+}
+
+.movie-details-no-reviews {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  margin: 0.5rem 0;
+}
+
+.movie-details-review-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.movie-details-review-item {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 1rem 1.25rem;
+  margin-bottom: 0.75rem;
+}
+
+.movie-details-review-item:last-child {
+  margin-bottom: 0;
+}
+
+.movie-details-review-header {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.movie-details-review-author {
+  font-weight: 600;
+  color: var(--text-primary);
+  font-size: 0.95rem;
+}
+
+.movie-details-review-rating {
+  color: var(--accent-yellow);
+  font-size: 0.9rem;
+}
+
+.movie-details-review-comment {
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+  line-height: 1.5;
+  margin: 0 0 0.35rem 0;
+}
+
+.movie-details-review-date {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}

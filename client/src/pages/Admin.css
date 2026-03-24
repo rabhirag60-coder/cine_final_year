@@ -5,7 +5,7 @@
 
 .admin-page h1 {
   font-size: 1.75rem;
-  color: #1a1a2e;
+  color: var(--text-primary);
   margin-bottom: 1rem;
 }
 
@@ -17,31 +17,33 @@
 
 .admin-tabs button {
   padding: 0.5rem 1rem;
-  border: 1px solid #ddd;
-  background: #fff;
-  border-radius: 6px;
+  border: 1px solid var(--border-light);
+  background: var(--bg-card);
+  color: var(--text-secondary);
+  border-radius: var(--radius-sm);
   cursor: pointer;
   font-size: 0.95rem;
+  transition: border-color 0.2s, color 0.2s, background 0.2s;
 }
 
 .admin-tabs button:hover {
-  border-color: #e94560;
-  color: #e94560;
+  border-color: var(--accent);
+  color: var(--accent);
 }
 
 .admin-tabs button.active {
-  background: #e94560;
-  border-color: #e94560;
+  background: var(--accent);
+  border-color: var(--accent);
   color: #fff;
 }
 
 .admin-message {
-  color: #0a0;
+  color: var(--accent-green);
   margin-bottom: 0.5rem;
 }
 
 .admin-error {
-  color: #c00;
+  color: var(--accent);
   margin-bottom: 0.5rem;
 }
 
@@ -54,9 +56,9 @@
 
 .admin-stat {
   padding: 1.25rem;
-  background: #fff;
-  border: 1px solid #eee;
-  border-radius: 8px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
   text-align: center;
 }
 
@@ -64,27 +66,27 @@
   display: block;
   font-size: 2rem;
   font-weight: 700;
-  color: #1a1a2e;
+  color: var(--text-primary);
 }
 
 .admin-stat-label {
   font-size: 0.9rem;
-  color: #666;
+  color: var(--text-muted);
 }
 
 /* Add from TMDB */
 .admin-tmdb-section {
   margin-bottom: 2rem;
   padding: 1rem;
-  background: #f5f5f5;
-  border-radius: 8px;
-  border: 1px solid #eee;
+  background: var(--bg-secondary);
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
 }
 
 .admin-tmdb-section h2 {
   font-size: 1.1rem;
   margin: 0 0 0.75rem 0;
-  color: #333;
+  color: var(--text-primary);
 }
 
 .admin-tmdb-search {
@@ -96,23 +98,25 @@
 .admin-tmdb-search input {
   flex: 1;
   padding: 0.5rem 0.75rem;
-  border: 1px solid #ccc;
-  border-radius: 6px;
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-sm);
   font-size: 1rem;
+  background: var(--bg-input);
+  color: var(--text-primary);
 }
 
 .admin-tmdb-search button {
   padding: 0.5rem 1rem;
-  background: #2a2a4e;
+  background: var(--accent);
   color: #fff;
   border: none;
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   cursor: pointer;
   font-size: 0.95rem;
 }
 
 .admin-tmdb-search button:hover:not(:disabled) {
-  background: #3a3a5e;
+  background: var(--accent-hover);
 }
 
 .admin-tmdb-search button:disabled {
@@ -127,10 +131,10 @@
 }
 
 .admin-tmdb-card {
-  background: #fff;
-  border-radius: 8px;
+  background: var(--bg-card);
+  border-radius: var(--radius);
   overflow: hidden;
-  border: 1px solid #eee;
+  border: 1px solid var(--border);
 }
 
 .admin-tmdb-card img {
@@ -142,12 +146,12 @@
 .admin-tmdb-no-poster {
   width: 100%;
   aspect-ratio: 2/3;
-  background: #ddd;
+  background: var(--bg-secondary);
   display: flex;
   align-items: center;
   justify-content: center;
   font-size: 0.8rem;
-  color: #666;
+  color: var(--text-muted);
 }
 
 .admin-tmdb-card-body {
@@ -158,11 +162,12 @@
   display: block;
   font-size: 0.9rem;
   margin-bottom: 0.25rem;
+  color: var(--text-primary);
 }
 
 .admin-tmdb-card-body span {
   font-size: 0.85rem;
-  color: #666;
+  color: var(--text-muted);
   display: block;
   margin-bottom: 0.5rem;
 }
@@ -171,7 +176,7 @@
   width: 100%;
   padding: 0.35rem 0.5rem;
   font-size: 0.8rem;
-  background: #e94560;
+  background: var(--accent);
   color: #fff;
   border: none;
   border-radius: 4px;
@@ -179,7 +184,7 @@
 }
 
 .admin-add-tmdb-btn:hover:not(:disabled) {
-  background: #d63850;
+  background: var(--accent-hover);
 }
 
 .admin-add-tmdb-btn:disabled {
@@ -190,9 +195,9 @@
 /* Tables */
 .admin-table-wrap {
   overflow-x: auto;
-  background: #fff;
-  border: 1px solid #eee;
-  border-radius: 8px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
 }
 
 .admin-table {
@@ -204,26 +209,72 @@
 .admin-table td {
   padding: 0.75rem 1rem;
   text-align: left;
-  border-bottom: 1px solid #eee;
+  border-bottom: 1px solid var(--border);
+  color: var(--text-primary);
 }
 
 .admin-table th {
-  background: #fafafa;
+  background: var(--bg-secondary);
   font-weight: 600;
-  color: #333;
+  color: var(--text-secondary);
 }
 
 .admin-table select {
   padding: 0.35rem 0.5rem;
-  border: 1px solid #ccc;
+  border: 1px solid var(--border-light);
   border-radius: 4px;
   font-size: 0.9rem;
+  background: var(--bg-input);
+  color: var(--text-primary);
 }
 
 .admin-empty {
   padding: 1rem;
-  color: #666;
+  color: var(--text-muted);
   margin: 0;
+}
+
+.admin-user-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.admin-deactivate-btn {
+  padding: 0.3rem 0.7rem;
+  font-size: 0.8rem;
+  border-radius: 4px;
+  border: 1px solid var(--border-light);
+  background: transparent;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s, border-color 0.2s;
+}
+
+.admin-deactivate-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: rgba(233, 69, 96, 0.08);
+}
+
+.admin-delete-user-btn {
+  padding: 0.3rem 0.7rem;
+  font-size: 0.8rem;
+  border-radius: 4px;
+  border: 1px solid var(--accent);
+  background: transparent;
+  color: var(--accent);
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+
+.admin-delete-user-btn:hover:not(:disabled) {
+  background: rgba(233, 69, 96, 0.15);
+}
+
+.admin-delete-user-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
 }
 
 /* Movies */
@@ -231,47 +282,49 @@
   max-width: 400px;
   margin-bottom: 2rem;
   padding: 1rem;
-  background: #fafafa;
-  border-radius: 8px;
-  border: 1px solid #eee;
+  background: var(--bg-secondary);
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
 }
 
 .admin-movie-form h2 {
   font-size: 1.1rem;
   margin: 0 0 1rem 0;
-  color: #333;
+  color: var(--text-primary);
 }
 
 .admin-movie-form label {
   display: block;
   margin-bottom: 0.75rem;
   font-size: 0.9rem;
-  color: #555;
+  color: var(--text-secondary);
 }
 
 .admin-movie-form input,
 .admin-movie-form textarea {
   width: 100%;
   padding: 0.5rem;
-  border: 1px solid #ccc;
+  border: 1px solid var(--border-light);
   border-radius: 4px;
   margin-top: 0.25rem;
   font-size: 0.95rem;
+  background: var(--bg-input);
+  color: var(--text-primary);
 }
 
 .admin-movie-form button {
   margin-top: 0.5rem;
   padding: 0.5rem 1rem;
-  background: #e94560;
+  background: var(--accent);
   color: #fff;
   border: none;
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   cursor: pointer;
   font-size: 0.95rem;
 }
 
 .admin-movie-form button:hover:not(:disabled) {
-  background: #d63850;
+  background: var(--accent-hover);
 }
 
 .admin-movie-form button:disabled {
@@ -282,7 +335,7 @@
 .admin-movies h2 {
   font-size: 1.1rem;
   margin-bottom: 0.75rem;
-  color: #333;
+  color: var(--text-primary);
 }
 
 .admin-movie-poster {
@@ -293,19 +346,20 @@
 }
 
 .admin-no-poster {
-  color: #999;
+  color: var(--text-muted);
 }
 
 .admin-delete-btn {
   padding: 0.35rem 0.6rem;
   font-size: 0.85rem;
-  background: #fff;
-  border: 1px solid #e94560;
-  color: #e94560;
+  background: transparent;
+  border: 1px solid var(--accent);
+  color: var(--accent);
   border-radius: 4px;
   cursor: pointer;
+  transition: background 0.2s;
 }
 
 .admin-delete-btn:hover {
-  background: #ffe8ec;
+  background: rgba(233, 69, 96, 0.1);
 }

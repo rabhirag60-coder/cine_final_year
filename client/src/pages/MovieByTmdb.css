@@ -1,0 +1,28 @@
+.movie-by-tmdb {
+  padding: 2rem;
+  max-width: 480px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.movie-by-tmdb-not-found h2 {
+  font-size: 1.25rem;
+  color: var(--text-primary);
+  margin: 0 0 0.75rem 0;
+}
+
+.movie-by-tmdb-not-found p {
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+  line-height: 1.6;
+  margin: 0 0 0.5rem 0;
+}
+
+.movie-by-tmdb-link {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.movie-by-tmdb-link:hover {
+  text-decoration: underline;
+}

@@ -5,7 +5,7 @@
 
 .moderator-page h1 {
   font-size: 1.75rem;
-  color: #1a1a2e;
+  color: var(--text-primary);
   margin-bottom: 1rem;
 }
 
@@ -17,31 +17,33 @@
 
 .moderator-tabs button {
   padding: 0.5rem 1rem;
-  border: 1px solid #ddd;
-  background: #fff;
-  border-radius: 6px;
+  border: 1px solid var(--border-light);
+  background: var(--bg-card);
+  color: var(--text-secondary);
+  border-radius: var(--radius-sm);
   cursor: pointer;
   font-size: 0.95rem;
+  transition: border-color 0.2s, color 0.2s, background 0.2s;
 }
 
 .moderator-tabs button:hover {
-  border-color: #2a2a4e;
-  color: #2a2a4e;
+  border-color: var(--accent);
+  color: var(--accent);
 }
 
 .moderator-tabs button.active {
-  background: #2a2a4e;
-  border-color: #2a2a4e;
+  background: var(--accent);
+  border-color: var(--accent);
   color: #fff;
 }
 
 .moderator-message {
-  color: #0a0;
+  color: var(--accent-green);
   margin-bottom: 0.5rem;
 }
 
 .moderator-error {
-  color: #c00;
+  color: var(--accent);
   margin-bottom: 0.5rem;
 }
 
@@ -54,9 +56,9 @@
 
 .moderator-stat {
   padding: 1.25rem;
-  background: #fff;
-  border: 1px solid #eee;
-  border-radius: 8px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
   text-align: center;
 }
 
@@ -64,26 +66,26 @@
   display: block;
   font-size: 2rem;
   font-weight: 700;
-  color: #1a1a2e;
+  color: var(--text-primary);
 }
 
 .moderator-stat-label {
   font-size: 0.9rem;
-  color: #666;
+  color: var(--text-muted);
 }
 
 .moderator-mood-breakdown {
   grid-column: 1 / -1;
   padding: 1rem;
-  background: #fafafa;
-  border-radius: 8px;
-  border: 1px solid #eee;
+  background: var(--bg-secondary);
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
 }
 
 .moderator-mood-breakdown h3 {
   margin: 0 0 0.75rem 0;
   font-size: 1rem;
-  color: #333;
+  color: var(--text-primary);
 }
 
 .moderator-mood-breakdown ul {
@@ -103,20 +105,20 @@
 
 .mood-name {
   text-transform: capitalize;
-  color: #333;
+  color: var(--text-secondary);
 }
 
 .mood-count {
   font-weight: 600;
-  color: #2a2a4e;
+  color: var(--accent-yellow);
 }
 
 /* Tables */
 .moderator-table-wrap {
   overflow-x: auto;
-  background: #fff;
-  border: 1px solid #eee;
-  border-radius: 8px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
 }
 
 .moderator-table {
@@ -128,17 +130,18 @@
 .moderator-table td {
   padding: 0.75rem 1rem;
   text-align: left;
-  border-bottom: 1px solid #eee;
+  border-bottom: 1px solid var(--border);
+  color: var(--text-primary);
 }
 
 .moderator-table th {
-  background: #fafafa;
+  background: var(--bg-secondary);
   font-weight: 600;
-  color: #333;
+  color: var(--text-secondary);
 }
 
 .moderator-detail-cell {
-  background: #f9f9f9;
+  background: var(--bg-secondary);
   padding: 0.75rem 1rem;
 }
 
@@ -151,42 +154,58 @@
 .moderator-movie-pill {
   display: inline-block;
   padding: 0.25rem 0.6rem;
-  background: #eee;
+  background: var(--bg-input);
   border-radius: 4px;
   font-size: 0.85rem;
-  color: #555;
+  color: var(--text-secondary);
 }
 
 .moderator-empty {
   padding: 1rem;
-  color: #666;
+  color: var(--text-muted);
   margin: 0;
 }
 
 .moderator-expand-btn {
   padding: 0.35rem 0.6rem;
   font-size: 0.85rem;
-  background: #fff;
-  border: 1px solid #2a2a4e;
-  color: #2a2a4e;
+  background: transparent;
+  border: 1px solid var(--border-light);
+  color: var(--text-secondary);
   border-radius: 4px;
   cursor: pointer;
+  transition: border-color 0.2s, color 0.2s;
 }
 
 .moderator-expand-btn:hover {
-  background: #eee;
+  border-color: var(--accent);
+  color: var(--accent);
 }
 
 .moderator-remove-btn {
   padding: 0.35rem 0.6rem;
   font-size: 0.85rem;
-  background: #fff;
-  border: 1px solid #c00;
-  color: #c00;
+  background: transparent;
+  border: 1px solid var(--accent);
+  color: var(--accent);
   border-radius: 4px;
   cursor: pointer;
+  transition: background 0.2s;
 }
 
 .moderator-remove-btn:hover {
-  background: #ffe0e0;
+  background: rgba(233, 69, 96, 0.1);
+}
+
+/* Reviews tab: comment column */
+.moderator-comment-cell {
+  max-width: 280px;
+  word-break: break-word;
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+}
+
+.moderator-table-reviews th,
+.moderator-table-reviews td {
+  vertical-align: top;
 }

@@ -4,17 +4,17 @@
 }
 
 .history-page.loading {
-  color: #666;
+  color: var(--text-secondary);
 }
 
 .history-page h1 {
   font-size: 1.75rem;
-  color: #1a1a2e;
+  color: var(--text-primary);
   margin-bottom: 1rem;
 }
 
 .history-empty {
-  color: #666;
+  color: var(--text-muted);
 }
 
 .history-list {
@@ -24,11 +24,11 @@
 }
 
 .history-item {
-  border: 1px solid #eee;
-  border-radius: 8px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
   margin-bottom: 0.75rem;
   overflow: hidden;
-  background: #fff;
+  background: var(--bg-card);
 }
 
 .history-header {
@@ -37,37 +37,39 @@
   align-items: center;
   gap: 1rem;
   padding: 1rem 1.25rem;
-  background: #fafafa;
+  background: var(--bg-card);
   border: none;
   cursor: pointer;
   font-size: 1rem;
   text-align: left;
+  color: var(--text-primary);
+  transition: background 0.2s;
 }
 
 .history-header:hover {
-  background: #f0f0f0;
+  background: var(--bg-card-hover);
 }
 
 .history-mood {
   text-transform: capitalize;
   font-weight: 600;
-  color: #1a1a2e;
+  color: var(--text-primary);
 }
 
 .history-date {
-  color: #666;
+  color: var(--text-muted);
   font-size: 0.9rem;
 }
 
 .history-toggle {
   margin-left: auto;
-  color: #888;
+  color: var(--text-muted);
 }
 
 .history-movies {
   padding: 1rem 1.25rem;
-  border-top: 1px solid #eee;
+  border-top: 1px solid var(--border);
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
   gap: 1rem;
 }

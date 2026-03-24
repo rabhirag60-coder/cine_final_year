@@ -1,0 +1,314 @@
+PROJECT: CineSense – Smart Movie Recommendation Platform
+DFD REFERENCE: project_spec.txt (User Roles & Permissions, Modules 1–3)
+
+CONVENTIONS:
+- E_* : External Entity (source/sink of data)
+- P_* : Process (transforms or routes data)
+- D_* : Data Store (MongoDB collections)
+- Arrows show direction of data flow; labels describe the flow.
+
+============================================================
+DFD LEVEL 0 – Context Diagram (Entire Project)
+============================================================
+Single system boundary. All external actors and the central database.
+
+```mermaid
+flowchart LR
+  subgraph External
+    E_User[User]
+    E_Admin[Admin]
+    E_Moderator[Moderator]
+    E_TMDB[TMDB API]
+    E_ML[Recommendation Engine / AI]
+  end
+
+  P0((CineSense System))
+  D0[(MongoDB)]
+
+  E_User -->|Register, Login, Preferences, Mood, Ratings, Watchlist, Reviews| P0
+  P0 -->|Auth, Recommendations, Movies, Watchlist, History, Reviews| E_User
+
+  E_Admin -->|Manage users, Manage movies, View analytics| P0
+  P0 -->|User/Movie lists, Analytics| E_Admin
+
+  E_Moderator -->|Monitor logs, View ratings, Remove reviews| P0
+  P0 -->|Recommendation logs, Ratings, Moderation results| E_Moderator
+
+  P0 <-->|Read/Write application data| D0
+  P0 <-->|Fetch movie metadata, Trending| E_TMDB
+  P0 <-->|Request/Receive recommendations| E_ML
+```
+
+============================================================
+DFD LEVEL 1 – Decomposition (Entire Project)
+============================================================
+Major processes and data stores. No breakdown by role yet.
+
+```mermaid flowchart LR
+  %
+flowchart TB
+  subgraph External
+    E_User[User]
+    E_Admin[Admin]
+    E_Moderator[Moderator]
+    E_TMDB[TMDB API]
+    E_ML[Recommendation Engine]
+  end
+
+  subgraph DataStores
+    D_Users[(Users)]
+    D_Movies[(Movies)]
+    D_Recs[(Recommendations)]
+    D_Reviews[(Reviews)]
+  end
+
+  P1((1.0 Authentication))
+  P2((2.0 User Profile & Preferences))
+  P3((3.0 Movie Catalog & Discovery))
+  P4((4.0 Recommendation Generation))
+  P5((5.0 Ratings & Reviews))
+  P6((6.0 Watchlist & History))
+  P7((7.0 Admin Management))
+  P8((8.0 Moderator Monitoring))
+  P9((9.0 TMDB Integration))DFD FORMAT: Mermaid flowcharts (DFD-style: External Entities, Processes, Data Stores)
+  Legend (naming):
+  - E_* : External Entity
+  - P_* : Process
+  DFD LEVEL 0 (Context Diagram) – Entire Project
+    %% External Entities
+    E_User[User]
+    E_Admin[Admin]
+    E_Moderator[Moderator]
+    E_TMDB[TMDB API]
+    E_ML[Recommendation Engine (AI/ML)]
+    %% System as a single process
+    %% Data store (abstracted at Level 0)
+    D0[(MongoDB Database)]
+  
+    %% Flows
+    E_User -->|Register/Login, Preferences, Mood, Ratings, Watchlist actions| P0
+    P0 -->|Auth responses, Recommendations, Movies, Watchlist, History| E_User
+    P0 -->|Users list, Movies list, Analytics dashboards| E_Admin
+    E_Moderator -->|Monitor logs/history, View ratings, Remove reviews| P0
+    P0 -->|Recommendation logs, Ratings list, Moderation results| E_Moderator
+    P0 <--> |Read/Write app data| D0
+    P0 <--> |Fetch movie metadata| E_TMDB
+    P0 <--> |Request/Receive recommendations| E_ML
+  DFD LEVEL 1 – Entire Project (Decomposition)
+  
+
+  E_User -->|Credentials| P1
+  P1 -->|JWT, user role| E_User
+  P1 <--> D_Users
+
+  E_User -->|Preferred genres, languages| P2
+  P2 -->|Profile updated| E_User
+  P2 <--> D_Users
+
+  E_User -->|Browse, Search, Discover| P3
+  P3 -->|Movie list, details| E_User
+  P3 <--> D_Movies
+  P3 <--> P9
+
+  E_User -->|Mood selection| P4
+  P4 -->|Recommended movies| E_User
+  P4 <--> D_Recs
+  P4 --> P2
+  P4 --> P3
+  P4 <--> E_ML
+
+  E_User -->|Rate movie, Write review| P5
+  P5 -->|Rating/Review saved| E_User
+  P5 <--> D_Users
+  P5 <--> D_Reviews
+
+  E_User -->|Add/Remove watchlist, View history| P6
+  P6 -->|Watchlist, Recommendation history| E_User
+  P6 <--> D_Users
+  P6 <--> D_Recs
+
+  E_Admin -->|Admin actions| P7
+  P7 -->|Lists, updates, analytics| E_Admin
+  P7 <--> D_Users
+  P7 <--> D_Movies
+  P7 <--> D_Recs
+  P7 --> P9
+
+  E_Moderator -->|Moderation actions| P8
+  P8 -->|Logs, ratings, removal results| E_Moderator
+  P8 <--> D_Recs
+  P8 <--> D_Users
+  P8 <--> D_Reviews
+
+  P9 <-->|Trending, Search, Movie details| E_TMDB
+  P9 <--> D_Movies
+```
+
+============================================================
+DFD LEVEL 1.1 – Module 1: USER
+============================================================
+Spec: Register/Login; Select preferred genres and languages; Choose mood;
+View recommended movies; Rate movies; Create watchlist; View recommendation history.
+Plus: Discover/Browse movies; Read/Write reviews.
+
+```mermaid
+flowchart TB
+  E_User[User]
+  E_TMDB[TMDB API]
+  E_ML[Recommendation Engine]
+
+  D_Users[(Users)]
+  D_Movies[(Movies)]
+  D_Recs[(Recommendations)]
+  D_Reviews[(Reviews)]
+
+  P111((1.1.1 Register & Login))
+  P112((1.1.2 Preferences: Genres & Languages))
+  P113((1.1.3 Mood Selection))
+  P114((1.1.4 View Recommended Movies))
+  P115((1.1.5 Rate Movies))
+  P116((1.1.6 Create & Manage Watchlist))
+  P117((1.1.7 View Recommendation History))
+  P118((1.1.8 Discover / Browse Movies))
+  P119((1.1.9 Read & Write Reviews))
+
+  E_User -->|Credentials| P111
+  P111 -->|JWT, role| E_User
+  P111 <--> D_Users
+
+  E_User -->|Preferred genres, languages| P112
+  P112 -->|Saved preferences| E_User
+  P112 <--> D_Users
+
+  E_User -->|Selected mood| P113
+  P113 --> P114
+  P114 -->|Recommended movies list| E_User
+  P114 <--> D_Users
+  P114 <--> D_Movies
+  P114 <--> D_Recs
+  P114 <--> E_ML
+
+  E_User -->|Rating per movie| P115
+  P115 -->|Rating saved| E_User
+  P115 <--> D_Users
+
+  E_User -->|Add/Remove movie| P116
+  P116 -->|Updated watchlist| E_User
+  P116 <--> D_Users
+
+  E_User -->|Request history| P117
+  P117 -->|Past recommendation sessions| E_User
+  P117 <--> D_Recs
+
+  E_User -->|Search, Trending, Browse| P118
+  P118 -->|Movies list, details| E_User
+  P118 <--> D_Movies
+  P118 <--> E_TMDB
+
+  E_User -->|Submit/Edit review, Read reviews| P119
+  P119 -->|Review form, Reviews list| E_User
+  P119 <--> D_Reviews
+  P119 <--> D_Movies
+```
+
+============================================================
+DFD LEVEL 1.2 – Module 2: ADMIN
+============================================================
+Spec: Manage movie database; Manage users; Monitor system performance; View analytics.
+
+```mermaid
+flowchart TB
+  E_Admin[Admin]
+  E_TMDB[TMDB API]
+
+  D_Users[(Users)]
+  D_Movies[(Movies)]
+  D_Recs[(Recommendations)]
+
+  P121((1.2.1 Admin Authentication))
+  P122((1.2.2 Manage Users))
+  P123((1.2.3 Manage Movie Database))
+  P124((1.2.4 Add Movies from TMDB))
+  P125((1.2.5 Monitor System Performance))
+  P126((1.2.6 View Analytics))
+
+  E_Admin -->|Credentials| P121
+  P121 -->|JWT, admin role| E_Admin
+  P121 <--> D_Users
+
+  E_Admin -->|List users, Update role/status| P122
+  P122 -->|Users list, Update result| E_Admin
+  P122 <--> D_Users
+
+  E_Admin -->|Add, Edit, Delete movies| P123
+  P123 -->|Movies list, CRUD result| E_Admin
+  P123 <--> D_Movies
+
+  E_Admin -->|Search TMDB, Select movie| P124
+  P124 <--> E_TMDB
+  P124 -->|New movie record| D_Movies
+  P124 -->|Success/Failure| E_Admin
+
+  E_Admin -->|Request performance metrics| P125
+  P125 -->|Performance data| E_Admin
+  P125 <--> D_Users
+  P125 <--> D_Movies
+  P125 <--> D_Recs
+
+  E_Admin -->|Request analytics| P126
+  P126 -->|Analytics, counts, dashboards| E_Admin
+  P126 <--> D_Users
+  P126 <--> D_Movies
+  P126 <--> D_Recs
+```
+
+============================================================
+DFD LEVEL 1.3 – Module 3: MODERATOR
+============================================================
+Spec: Monitor User Recommendation History; View All User Ratings; Remove Inappropriate Reviews;
+Manage Recommendation Logs; Analyze Recommendation Accuracy; Detect Misuse or Abnormal Activity.
+
+```mermaid
+flowchart TB
+  E_Moderator[Moderator]
+
+  D_Users[(Users)]
+  D_Recs[(Recommendations)]
+  D_Reviews[(Reviews)]
+
+  P131((1.3.1 Moderator Authentication))
+  P132((1.3.2 Monitor Recommendation Logs))
+  P133((1.3.3 View All User Ratings))
+  P134((1.3.4 Remove Inappropriate Reviews))
+  P135((1.3.5 Analyze Accuracy & Detect Misuse))
+
+  E_Moderator -->|Credentials| P131
+  P131 -->|JWT, moderator role| E_Moderator
+  P131 <--> D_Users
+
+  E_Moderator -->|Request recommendation history| P132
+  P132 -->|Logs: user, mood, movies, timestamp| E_Moderator
+  P132 <--> D_Recs
+
+  E_Moderator -->|Request all ratings| P133
+  P133 -->|Ratings list: user, movie, score| E_Moderator
+  P133 <--> D_Users
+
+  E_Moderator -->|Remove rating/review: user, movie| P134
+  P134 -->|Removal confirmation| E_Moderator
+  P134 <--> D_Users
+  P134 <--> D_Reviews
+
+  E_Moderator -->|Request analytics| P135
+  P135 -->|By mood, totals, anomaly signals| E_Moderator
+  P135 <--> D_Recs
+  P135 <--> D_Users
+```
+
+============================================================
+USAGE NOTES
+============================================================
+- Copy each Mermaid block (between ```mermaid and ```) into Mermaid Live (mermaid.live), VS Code Mermaid preview, or any Mermaid-supported tool to render diagrams.
+- Level 0: Use for high-level project overview and stakeholder presentation.
+- Level 1: Use for system design and integration overview.
+- Level 1.1–1.3: Use for role/module-specific documentation (User, Admin, Moderator) as in project_spec.txt §4.

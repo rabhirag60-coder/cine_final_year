@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import { request } from '../api/api';
+import { useAuth } from '../context/AuthContext';
 import './Admin.css';
 
 const TABS = [
@@ -9,6 +10,7 @@ const TABS = [
 ];
 
 export default function Admin() {
+  const { user: currentUser } = useAuth();
   const [tab, setTab] = useState('dashboard');
   const [analytics, setAnalytics] = useState(null);
   const [users, setUsers] = useState([]);
@@ -22,7 +24,10 @@ export default function Admin() {
   const [addingTmdbId, setAddingTmdbId] = useState(null);
 
   const fetchAnalytics = () => request('/api/admin/analytics').then(setAnalytics).catch(() => setAnalytics(null));
-  const fetchUsers = () => request('/api/admin/users').then(setUsers).catch(() => setUsers([]));
+  const fetchUsers = () =>
+    request('/api/admin/users')
+      .then(setUsers)
+      .catch(() => setUsers([]));
   const fetchMovies = () => request('/api/admin/movies').then(setMovies).catch(() => setMovies([]));
 
   useEffect(() => {
@@ -45,6 +50,34 @@ export default function Admin() {
       setTimeout(() => setMessage(''), 2000);
     } catch (err) {
       setError(err.message || 'Update failed');
+    }
+  };
+
+  const handleToggleActive = async (userId, current) => {
+    setError('');
+    try {
+      const updated = await request(`/api/admin/users/${userId}`, {
+        method: 'PUT',
+        body: JSON.stringify({ isActive: !current }),
+      });
+      setUsers((prev) => prev.map((u) => (u._id === userId ? { ...u, isActive: updated.isActive } : u)));
+      setMessage(updated.isActive ? 'User activated' : 'User deactivated');
+      setTimeout(() => setMessage(''), 2000);
+    } catch (err) {
+      setError(err.message || 'Update failed');
+    }
+  };
+
+  const handleDeleteUser = async (userId, userName) => {
+    if (!window.confirm(`Permanently delete user "${userName}"? This cannot be undone.`)) return;
+    setError('');
+    try {
+      await request(`/api/admin/users/${userId}`, { method: 'DELETE' });
+      setUsers((prev) => prev.filter((u) => u._id !== userId));
+      setMessage('User deleted');
+      setTimeout(() => setMessage(''), 2000);
+    } catch (err) {
+      setError(err.message || 'Delete failed');
     }
   };
 
@@ -184,7 +217,8 @@ export default function Admin() {
                     <th>Name</th>
                     <th>Email</th>
                     <th>Role</th>
-                    <th>Change role</th>
+                    <th>Status</th>
+                    <th>Actions</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -193,15 +227,34 @@ export default function Admin() {
                       <td>{u.name}</td>
                       <td>{u.email}</td>
                       <td>{u.role}</td>
+                      <td>{u.isActive === false ? 'Inactive' : 'Active'}</td>
                       <td>
-                        <select
-                          value={u.role}
-                          onChange={(e) => handleRoleChange(u._id, e.target.value)}
-                        >
-                          <option value="user">user</option>
-                          <option value="moderator">moderator</option>
-                          <option value="admin">admin</option>
-                        </select>
+                        <div className="admin-user-actions">
+                          <select
+                            value={u.role}
+                            onChange={(e) => handleRoleChange(u._id, e.target.value)}
+                          >
+                            <option value="user">user</option>
+                            <option value="moderator">moderator</option>
+                            <option value="admin">admin</option>
+                          </select>
+                          <button
+                            type="button"
+                            className="admin-deactivate-btn"
+                            onClick={() => handleToggleActive(u._id, u.isActive !== false)}
+                          >
+                            {u.isActive === false ? 'Activate' : 'Deactivate'}
+                          </button>
+                          <button
+                            type="button"
+                            className="admin-delete-user-btn"
+                            onClick={() => handleDeleteUser(u._id, u.name)}
+                            disabled={currentUser?._id === u._id}
+                            title={currentUser?._id === u._id ? 'Cannot delete your own account' : 'Delete user permanently'}
+                          >
+                            Delete
+                          </button>
+                        </div>
                       </td>
                     </tr>
                   ))}

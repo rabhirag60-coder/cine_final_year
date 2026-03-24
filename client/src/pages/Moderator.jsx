@@ -6,6 +6,7 @@ const TABS = [
   { id: 'dashboard', label: 'Dashboard' },
   { id: 'logs', label: 'Recommendation logs' },
   { id: 'ratings', label: 'All ratings' },
+  { id: 'reviews', label: 'All reviews' },
 ];
 
 export default function Moderator() {
@@ -13,14 +14,43 @@ export default function Moderator() {
   const [analytics, setAnalytics] = useState(null);
   const [logs, setLogs] = useState([]);
   const [ratings, setRatings] = useState([]);
+  const [reviews, setReviews] = useState([]);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
   const [message, setMessage] = useState('');
   const [expandedLogId, setExpandedLogId] = useState(null);
 
-  const fetchAnalytics = () => request('/api/moderator/analytics').then(setAnalytics).catch(() => setAnalytics(null));
-  const fetchLogs = () => request('/api/moderator/recommendations').then(setLogs).catch(() => setLogs([]));
-  const fetchRatings = () => request('/api/moderator/ratings').then(setRatings).catch(() => setRatings([]));
+  const fetchAnalytics = () =>
+    request('/api/moderator/analytics')
+      .then(setAnalytics)
+      .catch((e) => {
+        setError(e.message || 'Failed to load analytics');
+        setAnalytics(null);
+      });
+
+  const fetchLogs = () =>
+    request('/api/moderator/recommendations')
+      .then(setLogs)
+      .catch((e) => {
+        setError(e.message || 'Failed to load recommendation logs');
+        setLogs([]);
+      });
+
+  const fetchRatings = () =>
+    request('/api/moderator/ratings')
+      .then(setRatings)
+      .catch((e) => {
+        setError(e.message || 'Failed to load ratings');
+        setRatings([]);
+      });
+
+  const fetchReviews = () =>
+    request('/api/moderator/reviews')
+      .then(setReviews)
+      .catch((e) => {
+        setError(e.message || 'Failed to load reviews');
+        setReviews([]);
+      });
 
   useEffect(() => {
     setLoading(true);
@@ -28,10 +58,11 @@ export default function Moderator() {
     if (tab === 'dashboard') fetchAnalytics().finally(() => setLoading(false));
     else if (tab === 'logs') fetchLogs().finally(() => setLoading(false));
     else if (tab === 'ratings') fetchRatings().finally(() => setLoading(false));
+    else if (tab === 'reviews') fetchReviews().finally(() => setLoading(false));
   }, [tab]);
 
-  const handleRemoveRating = async (userId, movieId) => {
-    if (!window.confirm('Remove this rating? (Inappropriate review)')) return;
+  const handleRemoveRatingOrReview = async (userId, movieId) => {
+    if (!window.confirm('Remove this rating and review?')) return;
     setError('');
     try {
       await request('/api/moderator/ratings', {
@@ -39,7 +70,8 @@ export default function Moderator() {
         body: JSON.stringify({ userId, movieId }),
       });
       setRatings((prev) => prev.filter((r) => r.userId !== userId || r.movieId !== movieId));
-      setMessage('Rating removed');
+      setReviews((prev) => prev.filter((r) => r.userId !== userId || r.movieId !== movieId));
+      setMessage('Rating/review removed');
       setTimeout(() => setMessage(''), 2000);
     } catch (err) {
       setError(err.message || 'Remove failed');
@@ -184,7 +216,7 @@ export default function Moderator() {
                         <button
                           type="button"
                           className="moderator-remove-btn"
-                          onClick={() => handleRemoveRating(r.userId, r.movieId)}
+                          onClick={() => handleRemoveRatingOrReview(r.userId, r.movieId)}
                         >
                           Remove
                         </button>
@@ -194,6 +226,50 @@ export default function Moderator() {
                 </tbody>
               </table>
               {ratings.length === 0 && <p className="moderator-empty">No ratings yet.</p>}
+            </div>
+          )}
+        </section>
+      )}
+
+      {tab === 'reviews' && (
+        <section className="moderator-reviews">
+          {loading ? (
+            <p>Loading...</p>
+          ) : (
+            <div className="moderator-table-wrap">
+              <table className="moderator-table moderator-table-reviews">
+                <thead>
+                  <tr>
+                    <th>User</th>
+                    <th>Movie</th>
+                    <th>Rating</th>
+                    <th>Comment</th>
+                    <th>Date</th>
+                    <th></th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {reviews.map((r) => (
+                    <tr key={r._id}>
+                      <td>{r.userName} ({r.userEmail})</td>
+                      <td>{r.movieTitle}</td>
+                      <td>{r.rating} / 5</td>
+                      <td className="moderator-comment-cell">{r.comment || '—'}</td>
+                      <td>{r.createdAt ? new Date(r.createdAt).toLocaleString() : '—'}</td>
+                      <td>
+                        <button
+                          type="button"
+                          className="moderator-remove-btn"
+                          onClick={() => handleRemoveRatingOrReview(r.userId, r.movieId)}
+                        >
+                          Remove
+                        </button>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+              {reviews.length === 0 && <p className="moderator-empty">No reviews yet.</p>}
             </div>
           )}
         </section>

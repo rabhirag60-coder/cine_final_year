@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import { request } from '../api/api';
+import { Link } from 'react-router-dom';
 import './Discover.css';
 
 export default function Discover() {
@@ -24,7 +25,7 @@ export default function Discover() {
       ) : (
         <div className="discover-grid">
           {results.map((m) => (
-            <div key={m.id} className="discover-card">
+            <Link key={m.id} to={`/movie/tmdb/${m.id}`} className="discover-card discover-card-link">
               {m.posterURL ? (
                 <img src={m.posterURL} alt={m.title} />
               ) : (
@@ -34,8 +35,9 @@ export default function Discover() {
                 <h3>{m.title}</h3>
                 {m.releaseYear && <span>{m.releaseYear}</span>}
                 {m.overview && <p>{m.overview.slice(0, 100)}…</p>}
+                <span className="discover-cta">View details & reviews →</span>
               </div>
-            </div>
+            </Link>
           ))}
         </div>
       )}

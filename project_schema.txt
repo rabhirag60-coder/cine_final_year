@@ -1,0 +1,88 @@
+PROJECT: CineSense – Smart Movie Recommendation Platform
+DATABASE: MongoDB Atlas (via Mongoose ODM)
+
+Notes:
+- Every document has _id (ObjectId) by default.
+- Models use timestamps: true, which adds createdAt and updatedAt (Date).
+- Collections correspond to Mongoose models in server/models/.
+
+============================================================
+COLLECTION: users (Model: User)
+Source: server/models/User.js
+============================================================
+
+| Field Name       | Data Type        | Constraints                          | Required   | Description                                    |
+|------------------|------------------|--------------------------------------|------------|------------------------------------------------|
+| _id              | ObjectId         | Primary key, auto-generated          | Yes (auto) | Unique document identifier                     |
+| name             | String           | —                                    | Yes        | User full name                                  |
+| email            | String           | Unique index                          | Yes        | Email address (used for login)                 |
+| password         | String           | Hashed via bcrypt before save        | Yes        | User password (never stored in plain text)     |
+| role             | String           | enum: user, admin, moderator; default: user | No   | Role for access control                         |
+| preferredGenres  | Array of String   | default: []                          | No         | Genres user prefers for recommendations        |
+| watchHistory     | Array of ObjectId| ref: Movie; default: []              | No         | Movie IDs the user has watched                 |
+| watchlist        | Array of ObjectId| ref: Movie; default: []              | No         | Movie IDs saved to watch later                  |
+| ratings          | Map              | keys: String (movieId), values: Number | default: {} | Per-movie rating (1–5) by movie ID            |
+| isActive         | Boolean          | default: true                        | No         | Whether the account is active (deactivated users cannot log in) |
+| createdAt        | Date             | Set by timestamps                    | Yes (auto) | Document creation time                          |
+| updatedAt        | Date             | Set by timestamps                    | Yes (auto) | Last update time                               |
+
+============================================================
+COLLECTION: movies (Model: Movie)
+Source: server/models/Movie.js
+============================================================
+
+| Field Name     | Data Type  | Constraints           | Required   | Description                                    |
+|----------------|------------|------------------------|------------|------------------------------------------------|
+| _id            | ObjectId   | Primary key, auto     | Yes (auto) | Unique document identifier                     |
+| title          | String     | —                      | Yes        | Movie title                                    |
+| genre          | Array of String | default: []       | No         | Genre names (e.g. Action, Drama)               |
+| language       | String     | default: ''            | No         | Language (e.g. English or ISO code)            |
+| releaseYear    | Number     | default: null         | No         | Year of release                                |
+| posterURL      | String     | default: ''            | No         | URL of movie poster image                      |
+| description    | String     | default: ''            | No         | Overview or synopsis of the movie              |
+| popularityScore| Number     | default: 0             | No         | Score used for sorting and recommendations     |
+| tmdbId         | Number     | default: null         | No         | TMDB movie ID when imported from TMDB          |
+| createdAt      | Date       | Set by timestamps     | Yes (auto) | Document creation time                         |
+| updatedAt      | Date       | Set by timestamps     | Yes (auto) | Last update time                               |
+
+============================================================
+COLLECTION: recommendations (Model: Recommendation)
+Source: server/models/Recommendation.js
+============================================================
+
+| Field Name        | Data Type        | Constraints              | Required   | Description                                    |
+|-------------------|------------------|--------------------------|------------|------------------------------------------------|
+| _id               | ObjectId         | Primary key, auto       | Yes (auto) | Unique document identifier                     |
+| user               | ObjectId         | ref: User                | Yes        | User who requested the recommendations        |
+| mood               | String           | —                        | Yes        | Mood selected (e.g. happy, sad, action)       |
+| recommendedMovies  | Array of ObjectId| ref: Movie               | No         | Movie IDs returned for this recommendation     |
+| createdAt          | Date             | Set by timestamps       | Yes (auto) | When the recommendation was generated         |
+| updatedAt          | Date             | Set by timestamps       | Yes (auto) | Last update time                               |
+
+============================================================
+COLLECTION: reviews (Model: Review)
+Source: server/models/Review.js
+============================================================
+
+| Field Name | Data Type | Constraints                    | Required   | Description                                    |
+|------------|----------|--------------------------------|------------|------------------------------------------------|
+| _id        | ObjectId  | Primary key, auto             | Yes (auto) | Unique document identifier                     |
+| user       | ObjectId  | ref: User                      | Yes        | User who wrote the review                     |
+| movie      | ObjectId  | ref: Movie                     | Yes        | Movie being reviewed                           |
+| rating     | Number    | min: 1, max: 5                | Yes        | Star rating (1–5)                              |
+| comment    | String    | trim: true                     | Yes        | Text of the review                             |
+| createdAt  | Date      | Set by timestamps              | Yes (auto) | When the review was created                    |
+| updatedAt  | Date      | Set by timestamps              | Yes (auto) | Last update time                               |
+
+Index: Unique compound index on (user, movie) — one review per user per movie.
+
+============================================================
+SUMMARY
+============================================================
+
+| Collection       | Purpose                                              |
+|------------------|------------------------------------------------------|
+| users            | Accounts, roles, preferences, watchlist, ratings     |
+| movies           | Movie catalog (title, genre, poster, TMDB link)     |
+| recommendations  | Log of mood-based recommendation sessions per user  |
+| reviews          | User reviews (rating + comment) per movie            |
